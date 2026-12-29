@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FrugalFox Concierge — dine udgifter, klar til bogholderen</title>
-  <meta name="description" content="Send din bank-CSV og få en kategoriseret, bogføringsklar pakke inden for 24 timer på hverdage efter modtaget materiale. Til danske freelancere. Lokal behandling, ingen binding." />
+  <meta name="description" content="Bank-CSV ind, ryddeligt overblik til bogholderen ud. Faste regler, tydelige flag og bilagstjekliste inden for 24 timer på hverdage. Lokal behandling — ingen cloud-AI." />
   <meta property="og:title" content="FrugalFox Concierge — dine udgifter, klar til bogholderen" />
-  <meta property="og:description" content="Bank-CSV ind. Bogføringsklar pakke ud. Inden for 24 timer på hverdage." />
+  <meta property="og:description" content="Bank-CSV ind. Kategorier efter faste regler, tydelige flag og bilagstjekliste ud — inden for 24 timer på hverdage, uden cloud-AI." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="da_DK" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://florindmb.github.io/frugalfox-site/" />
 
   <meta name="twitter:title" content="FrugalFox Concierge — dine udgifter, klar til bogholderen" />
-  <meta name="twitter:description" content="Send din bank-CSV og få en bogføringsklar pakke inden for 24 timer på hverdage. Gratis pilot til de første 5 freelancere." />
+  <meta name="twitter:description" content="Bank-CSV ind. Ryddelig pakke til bogholderen inden for 24 timer på hverdage. Faste regler, lokal behandling — ingen cloud-AI. Gratis pilot." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23173d2d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f6e8d6' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
@@ -25,7 +25,7 @@
     "@type": "Service",
     "name": "FrugalFox Concierge",
     "serviceType": "Bogføringsforberedelse for freelancere",
-    "description": "Send din bank-CSV og få en kategoriseret, bogføringsklar pakke inden for 24 timer på hverdage: transaktioner, kontobilag, liste over manglende bilag og et kort overblik. Lokal behandling, ingen binding. Ikke skatterådgivning.",
+    "description": "Send din bank-CSV og få en kategoriseret pakke inden for 24 timer på hverdage: transaktioner sorteret efter faste regler, tydelige flag for dubletter og ukendte poster, CSV til bogholderen og en bilagstjekliste. Behandlet lokalt uden cloud-AI. Ikke skatterådgivning.",
     "areaServed": { "@type": "Country", "name": "Danmark" },
     "provider": {
       "@type": "Organization",
@@ -65,12 +65,17 @@
       {
         "@type": "Question",
         "name": "Hvordan sender jeg min CSV?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Eksportér transaktioner for perioden fra din netbank som CSV og svar på mailen. Danske Bank, Nordea, Lunar og Revolut virker direkte. Anden bank? Skriv det, så finder vi ud af det." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Eksportér transaktioner for perioden fra din netbank som CSV og svar på mailen. Danske Bank, Nordea, Lunar og Revolut læses automatisk. Bruger du en anden bank? Skriv hvilken, før du sender filen." }
       },
       {
         "@type": "Question",
         "name": "Hvad sker der med mine data?",
         "acceptedAnswer": { "@type": "Answer", "text": "Filen behandles lokalt på en sikker computer — ikke i en cloud-AI. Jeg bruger den kun til din leverance og sletter kildedata senest 30 dage efter levering. Se privatlivspolitikken for detaljer." }
+      },
+      {
+        "@type": "Question",
+        "name": "Bruger I AI til at kategorisere mine udgifter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nej — kategoriseringen kører med faste, gennemsigtige regler lokalt på min PC. Samme forhandler giver samme kategori fra måned til måned. Poster uden en kendt regel lander i Diverse med et tydeligt flag, så du ikke får skjulte AI-gæt." }
       },
       {
         "@type": "Question",
@@ -85,12 +90,12 @@
       {
         "@type": "Question",
         "name": "Hvad hvis bilag mangler?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Du får en tjekliste med de udgifter over 1.000 kr., hvor jeg ikke kan se et bilag. Du skal ikke sende bilag for at komme i gang — listen hjælper dig med at finde dem bagefter." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Du får en afkrydsningsliste over alle udgifter på 1.000 kr. eller derover (grænsen kan aftales). Da en bank-CSV ikke indeholder bilag, er listen over store udgifter — du krydser bare af for de bilag, du allerede har." }
       },
       {
         "@type": "Question",
         "name": "Hvad hvis jeg har blandet privat og erhverv?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Skriv det kort i mailen. Private køb bliver markeret (fx ”Mad/privat”), og poster der kræver et valg bliver flagget som ”til gennemgang”, så du hurtigt kan tage stilling." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Dagligvarer og supermarkeder markeres typisk som »Mad/privat« og får flag for tjek af privat/erhverv. Restauranter og take-away får et repræsentationsflag. Ukendte poster ligger i Diverse, så du og bogholderen hurtigt kan tage stilling til hver enkelt." }
       },
       {
         "@type": "Question",
@@ -417,12 +422,12 @@
             <span class="lang-en">Pre-bookkeeping for Danish freelancers</span>
           </p>
           <h1>
-            <span class="lang-da">Dine udgifter,<br />klar til bogholderen.<br /><em>Uden at du løfter en finger.</em></span>
-            <span class="lang-en">Your expenses,<br />ready for your bookkeeper.<br /><em>Without lifting a finger.</em></span>
+            <span class="lang-da">Dine udgifter,<br />ordnet efter faste regler.<br /><em>Klar til bogholderen.</em></span>
+            <span class="lang-en">Your expenses,<br />sorted by fixed rules.<br /><em>Ready for your bookkeeper.</em></span>
           </h1>
           <p class="lead">
-            <span class="lang-da">Send din bank-CSV. Inden for 24 timer på hverdage får du en kategoriseret pakke med rapport, CSV til bogholderen og en tjekliste over manglende bilag.</span>
-            <span class="lang-en">Send your bank CSV. Within 24 hours on weekdays you get a categorised package with a report, accountant CSV and a missing-receipts checklist.</span>
+            <span class="lang-da">Send din bank-CSV. Faste lokale regler sorterer kendte poster, markerer ukendte linjer og mulige dubletter og samler store udgifter til bilagskontrol. Du får hele pakken inden for 24 timer på hverdage — uden cloud-AI.</span>
+            <span class="lang-en">Send your bank CSV. Fixed local rules sort known items, flag unknown lines and possible duplicates, and gather large expenses for receipt checks. You get the full package within 24 hours on weekdays — no cloud AI.</span>
           </p>
           <div class="btn-row">
             <a class="btn btn-primary js-email" data-subject="Gratis pilot — FrugalFox Concierge" href="#contact">
@@ -473,16 +478,16 @@
             <rect x="288" y="161" width="56" height="8" rx="4" fill="#245840"/>
           </svg>
           <div class="preview-top">
-            <strong><span class="lang-da">Pakke · jan.–feb. (testdata)</span><span class="lang-en">Package · Jan–Feb (test data)</span></strong>
+            <strong><span class="lang-da">Pakke · jan. 2026 (testdata)</span><span class="lang-en">Package · Jan 2026 (test data)</span></strong>
             <span class="tag"><span class="lang-da">Eksempel</span><span class="lang-en">Sample</span></span>
           </div>
           <div class="preview-row"><span><span class="lang-da">Indtægter</span><span class="lang-en">Income</span></span><strong>27.500,00 kr.</strong></div>
-          <div class="preview-row"><span><span class="lang-da">Udgifter</span><span class="lang-en">Expenses</span></span><strong>22.832,75 kr.</strong></div>
-          <div class="preview-row total"><span><span class="lang-da">Netto</span><span class="lang-en">Net</span></span><strong>4.667,25 kr.</strong></div>
+          <div class="preview-row"><span><span class="lang-da">Udgifter</span><span class="lang-en">Expenses</span></span><strong>15.638,75 kr.</strong></div>
+          <div class="preview-row total"><span><span class="lang-da">Netto</span><span class="lang-en">Net</span></span><strong>11.861,25 kr.</strong></div>
           <ul class="preview-flags">
-            <li><span class="dot"></span><span class="lang-da">4 udgifter mangler bilag</span><span class="lang-en">4 expenses missing receipts</span></li>
+            <li><span class="dot"></span><span class="lang-da">3 udgifter til bilagskontrol (≥1.000 kr.)</span><span class="lang-en">3 expenses to check receipts for (≥DKK 1,000)</span></li>
             <li><span class="dot"></span><span class="lang-da">7 poster flagget til gennemgang</span><span class="lang-en">7 items flagged for review</span></li>
-            <li><span class="dot green"></span><span class="lang-da">24 transaktioner kategoriseret</span><span class="lang-en">24 transactions categorised</span></li>
+            <li><span class="dot green"></span><span class="lang-da">20 transaktioner fordelt på kategorier</span><span class="lang-en">20 transactions sorted into categories</span></li>
           </ul>
           <div class="preview-files" aria-hidden="true">
             <span class="file-chip">rapport.html</span>
@@ -491,8 +496,8 @@
             <span class="file-chip">resume.md</span>
           </div>
           <p class="proof-note" style="color: var(--muted);">
-            <span class="lang-da">Fiktive demodata fra FrugalFox-eksemplet.</span>
-            <span class="lang-en">Fictional demo data from the FrugalFox sample.</span>
+            <span class="lang-da">Fiktive demodata fra FrugalFox-eksemplet, kun januar 2026 (4 februarrækker udeladt).</span>
+            <span class="lang-en">Fictional demo data from the FrugalFox sample, January 2026 only (4 February rows excluded).</span>
           </p>
         </aside>
       </div>
@@ -501,8 +506,8 @@
     <div class="trust" aria-label="Fordele">
       <div class="wrap trust-grid">
         <div class="trust-item"><span class="tick" aria-hidden="true">✓</span><span><span class="lang-da">Klar inden 24 timer<small>på hverdage efter modtaget CSV</small></span><span class="lang-en">Ready in 24 hours<small>on weekdays after receiving the CSV</small></span></span></div>
-        <div class="trust-item"><span class="tick" aria-hidden="true">✓</span><span><span class="lang-da">Data bliver lokalt<small>ingen cloud-AI, slettes efter 30 dage</small></span><span class="lang-en">Data stays local<small>no cloud AI, deleted after 30 days</small></span></span></div>
-        <div class="trust-item"><span class="tick" aria-hidden="true">✓</span><span><span class="lang-da">Ingen software-abonnement<small>du betaler kun for leverancen</small></span><span class="lang-en">No software subscription<small>you only pay for the delivery</small></span></span></div>
+        <div class="trust-item"><span class="tick" aria-hidden="true">✓</span><span><span class="lang-da">Data bliver lokalt<small>ingen cloud-AI, kildedata slettes inden 30 dage</small></span><span class="lang-en">Data stays local<small>no cloud AI, source data deleted within 30 days</small></span></span></div>
+        <div class="trust-item"><span class="tick" aria-hidden="true">✓</span><span><span class="lang-da">Ingen nyt system at lære<small>vi arbejder direkte på bankens CSV</small></span><span class="lang-en">No new software to learn<small>we work directly from your bank CSV</small></span></span></div>
         <div class="trust-item"><span class="tick" aria-hidden="true">✓</span><span><span class="lang-da">Ærligt og enkelt<small>ikke skatterådgivning, ikke SKAT-tilknyttet</small></span><span class="lang-en">Honest and simple<small>not tax advice, not affiliated with SKAT</small></span></span></div>
       </div>
     </div>
@@ -543,8 +548,8 @@
             <p><span class="lang-da">Eksportér transaktioner fra din netbank og svar på mailen. Skriv kort, hvis private og erhverv er blandet.</span><span class="lang-en">Export transactions from your online bank and reply to the email. Mention briefly if personal and business are mixed.</span></p>
           </div>
           <div class="step">
-            <h3><span class="lang-da">2. Jeg renser og kategoriserer</span><span class="lang-en">2. I clean and categorise</span></h3>
-            <p><span class="lang-da">FrugalFox-reglerne kategoriserer kendte poster; flagede poster bliver gennemgået manuelt. Dubletter, abonnementer og manglende bilag markeres.</span><span class="lang-en">FrugalFox rules categorise known items; flagged items are reviewed manually. Duplicates, subscriptions and missing receipts are marked.</span></p>
+            <h3><span class="lang-da">2. Faste regler sorterer</span><span class="lang-en">2. Fixed rules categorise</span></h3>
+            <p><span class="lang-da">Kendte forhandlere kategoriseres automatisk efter mine regler. Ukendte poster (Diverse), mulige dubletter, dagligvarer og repræsentation får tydelige flag til dig og bogholderen — uden AI-gæt.</span><span class="lang-en">Known merchants are categorised automatically by fixed rules. Unknown items (Other), possible duplicates, groceries and meals get clear flags for you and your bookkeeper — no AI guesses.</span></p>
           </div>
           <div class="step">
             <h3><span class="lang-da">3. Modtag pakken</span><span class="lang-en">3. Receive the package</span></h3>
@@ -553,8 +558,8 @@
         </div>
         <p class="steps-note">
           <strong><span class="lang-da">Banker:</span><span class="lang-en">Banks:</span></strong>
-          <span class="lang-da"> Danske Bank, Nordea, Lunar og Revolut understøttes automatisk. Anden bank eller Excel/PDF? Skriv, så finder vi ud af det.</span>
-          <span class="lang-en"> Danske Bank, Nordea, Lunar and Revolut are supported automatically. Another bank or Excel/PDF? Write to me and we'll sort it out.</span>
+          <span class="lang-da"> CSV fra Danske Bank, Nordea, Lunar og Revolut læses direkte. Bruger du en anden bank? Skriv hvilken, så tjekker vi CSV-formatet sammen, før du sender hele filen.</span>
+          <span class="lang-en"> CSV exports from Danske Bank, Nordea, Lunar and Revolut are read directly. Using another bank? Tell me which one, and we will check the CSV format together before you send the full file.</span>
         </p>
       </div>
     </section>
@@ -570,26 +575,26 @@
                 <span class="lang-en">Everything ready for the bookkeeper.</span>
               </h2>
               <p>
-                <span class="lang-da">Fem filer, én samlet pakke. Ikke endnu et regnskabssystem — bare det tunge løft gjort færdigt.</span>
-                <span class="lang-en">Five files, one package. Not another accounting system — just the heavy lifting done for you.</span>
+                <span class="lang-da">Fem filer, én samlet pakke. Ikke endnu et regnskabssystem — bare bankens rå CSV gjort overskuelig før bogholderen.</span>
+                <span class="lang-en">Five files, one tidy package. Not another accounting system — just your raw bank CSV made clear before it reaches your bookkeeper.</span>
               </p>
             </div>
             <div class="file-list">
-              <div class="file-item"><span class="file-icon" aria-hidden="true">HTML</span><span><strong>rapport.html</strong><span><span class="lang-da"> Printbar rapport med månedstal, kategorier, flag og bilagsliste.</span><span class="lang-en"> Printable report with monthly totals, categories, flags and receipt list.</span></span></span></div>
-              <div class="file-item"><span class="file-icon" aria-hidden="true">CSV</span><span><strong>kontobilag.csv</strong><span><span class="lang-da"> Kategorisamlet eksport til bogholderen eller regnskabsprogrammet.</span><span class="lang-en"> Category-grouped export for the bookkeeper or accounting system.</span></span></span></div>
-              <div class="file-item"><span class="file-icon" aria-hidden="true">CSV</span><span><strong>transaktioner.csv</strong><span><span class="lang-da"> Alle transaktioner med kategori, flag og note.</span><span class="lang-en"> All transactions with category, flags and note.</span></span></span></div>
-              <div class="file-item"><span class="file-icon" aria-hidden="true">MD</span><span><strong>manglende-bilag.md</strong><span><span class="lang-da"> Tjekliste over udgifter over 1.000 kr., hvor bilaget mangler.</span><span class="lang-en"> Checklist of expenses above DKK 1,000 missing a receipt.</span></span></span></div>
+              <div class="file-item"><span class="file-icon" aria-hidden="true">HTML</span><span><strong>rapport.html</strong><span><span class="lang-da"> Printbar rapport med nøgletal, kategorier, flag og liste over udgifter til bilagskontrol.</span><span class="lang-en"> Printable report with key figures, categories, flags and a receipt-check list.</span></span></span></div>
+              <div class="file-item"><span class="file-icon" aria-hidden="true">CSV</span><span><strong>kontobilag.csv</strong><span><span class="lang-da"> Rene transaktionslinjer — én linje pr. post med kategori, beløb og flag, klar til bogholderen eller Excel.</span><span class="lang-en"> Clean transaction rows — one line per item with category, amount and flags, ready for your bookkeeper or Excel.</span></span></span></div>
+              <div class="file-item"><span class="file-icon" aria-hidden="true">CSV</span><span><strong>transaktioner.csv</strong><span><span class="lang-da"> Alle transaktioner med kategori, flag og note, plus kategorisummer og totaler.</span><span class="lang-en"> All transactions with category, flag and note, plus category sums and totals.</span></span></span></div>
+              <div class="file-item"><span class="file-icon" aria-hidden="true">MD</span><span><strong>manglende-bilag.md</strong><span><span class="lang-da"> Afkrydsningsliste over alle udgifter på 1.000 kr. eller derover, så du kan markere hvilke bilag du har.</span><span class="lang-en"> Checklist of all expenses of DKK 1,000 or more, so you can tick off the receipts you have.</span></span></span></div>
               <div class="file-item"><span class="file-icon" aria-hidden="true">MD</span><span><strong>resume.md</strong><span><span class="lang-da"> Kort overblik med nøgletal og datakvalitetsnoter.</span><span class="lang-en"> Short overview with key figures and data-quality notes.</span></span></span></div>
             </div>
           </div>
           <aside class="proof-card">
-            <h3><span class="lang-da">Se den rigtige pakke</span><span class="lang-en">See the actual package</span></h3>
-            <p><span class="lang-da">Åbn eksempelrapporten eller download kontobilaget — genereret fra FrugalFox' fiktive demodata for januar 2026.</span><span class="lang-en">Open the sample report or download the accountant CSV — generated from FrugalFox's fictional demo data for January 2026.</span></p>
+            <h3><span class="lang-da">Se eksempelpakken</span><span class="lang-en">See the sample package</span></h3>
+            <p><span class="lang-da">Åbn eksempelrapporten eller download kontobilaget — genereret direkte af vores script på fiktive danske demodata for januar 2026.</span><span class="lang-en">Open the sample report or download the accountant CSV — generated directly by our script on fictional Danish demo data for January 2026.</span></p>
             <div class="mini-stats">
-              <div class="mini-stat"><b>24</b><span><span class="lang-da">transaktioner</span><span class="lang-en">transactions</span></span></div>
-              <div class="mini-stat"><b>4</b><span><span class="lang-da">manglende bilag</span><span class="lang-en">missing receipts</span></span></div>
-              <div class="mini-stat"><b>1</b><span><span class="lang-da">til gennemgang</span><span class="lang-en">to review</span></span></div>
-              <div class="mini-stat"><b>10</b><span><span class="lang-da">kategorier</span><span class="lang-en">categories</span></span></div>
+              <div class="mini-stat"><b>20</b><span><span class="lang-da">transaktioner</span><span class="lang-en">transactions</span></span></div>
+              <div class="mini-stat"><b>3</b><span><span class="lang-da">til bilagskontrol</span><span class="lang-en">for receipt check</span></span></div>
+              <div class="mini-stat"><b>7</b><span><span class="lang-da">flagget til gennemgang</span><span class="lang-en">flagged for review</span></span></div>
+              <div class="mini-stat"><b>10</b><span><span class="lang-da">udgiftkategorier</span><span class="lang-en">expense categories</span></span></div>
             </div>
             <div class="btn-row">
               <a class="btn btn-light" href="sample-pack/rapport.html" target="_blank" rel="noopener"><span class="lang-da">Åbn rapport</span><span class="lang-en">Open report</span></a>
@@ -669,11 +674,15 @@
         <div class="faq">
           <details>
             <summary><span class="lang-da">Hvordan sender jeg min CSV?</span><span class="lang-en">How do I send my CSV?</span></summary>
-            <div class="answer"><p><span class="lang-da">Eksportér transaktioner for perioden fra din netbank som CSV og svar på mailen. Danske Bank, Nordea, Lunar og Revolut virker direkte. Anden bank? Skriv det, så finder vi ud af det.</span><span class="lang-en">Export the period's transactions from your online bank as CSV and reply to the email. Danske Bank, Nordea, Lunar and Revolut work out of the box. Another bank? Tell me and we'll sort it out.</span></p></div>
+            <div class="answer"><p><span class="lang-da">Eksportér transaktioner for perioden fra din netbank som CSV og svar på mailen. Danske Bank, Nordea, Lunar og Revolut læses automatisk. Bruger du en anden bank? Skriv hvilken, før du sender filen.</span><span class="lang-en">Export the period's transactions from your online bank as CSV and reply to the email. Danske Bank, Nordea, Lunar and Revolut are read automatically. Using another bank? Tell me which one before sending the file.</span></p></div>
           </details>
           <details>
             <summary><span class="lang-da">Hvad sker der med mine data?</span><span class="lang-en">What happens to my data?</span></summary>
             <div class="answer"><p><span class="lang-da">Filen behandles lokalt på en sikker computer — ikke i en cloud-AI. Jeg bruger den kun til din leverance og sletter kildedata senest 30 dage efter levering. Se privatlivspolitikken for detaljer.</span><span class="lang-en">The file is processed locally on a secure computer — not in cloud AI. I use it only for your delivery and delete the source data within 30 days. See the privacy policy for details.</span></p></div>
+          </details>
+          <details>
+            <summary><span class="lang-da">Bruger I AI til at kategorisere mine udgifter?</span><span class="lang-en">Do you use AI to categorise my expenses?</span></summary>
+            <div class="answer"><p><span class="lang-da">Nej — kategoriseringen kører med faste, gennemsigtige regler lokalt på min PC. Samme forhandler giver samme kategori fra måned til måned. Poster uden en kendt regel lander i Diverse med et tydeligt flag, så du ikke får skjulte AI-gæt.</span><span class="lang-en">No — categorisation runs with fixed, transparent rules locally on my computer. The same merchant gets the same category month after month. Items without a known rule land in Other (Diverse) with a clear flag, so you never get hidden AI guesses.</span></p></div>
           </details>
           <details>
             <summary><span class="lang-da">Kan vi lave en databehandleraftale?</span><span class="lang-en">Can we sign a data processing agreement?</span></summary>
@@ -685,11 +694,11 @@
           </details>
           <details>
             <summary><span class="lang-da">Hvad hvis bilag mangler?</span><span class="lang-en">What if receipts are missing?</span></summary>
-            <div class="answer"><p><span class="lang-da">Du får en tjekliste med de udgifter over 1.000 kr., hvor jeg ikke kan se et bilag. Du skal ikke sende bilag for at komme i gang — listen hjælper dig med at finde dem bagefter.</span><span class="lang-en">You get a checklist of expenses above DKK 1,000 where I can't see a receipt. You don't need to send receipts to start — the list helps you find them afterwards.</span></p></div>
+            <div class="answer"><p><span class="lang-da">Du får en afkrydsningsliste over alle udgifter på 1.000 kr. eller derover (grænsen kan aftales). Da en bank-CSV ikke indeholder bilag, er listen over store udgifter — du krydser bare af for de bilag, du allerede har.</span><span class="lang-en">You get a checklist of all expenses of DKK 1,000 or more (the threshold can be agreed). Since a bank CSV does not include receipts, this is simply a list of larger expenses — you tick off the receipts you already have.</span></p></div>
           </details>
           <details>
             <summary><span class="lang-da">Hvad hvis jeg har blandet privat og erhverv?</span><span class="lang-en">What if I mix personal and business spending?</span></summary>
-            <div class="answer"><p><span class="lang-da">Skriv det kort i mailen. Private køb bliver markeret (fx ”Mad/privat”), og poster der kræver et valg bliver flagget som ”til gennemgang”, så du hurtigt kan tage stilling.</span><span class="lang-en">Mention it briefly in the email. Personal purchases are marked (e.g. "Groceries/Personal") and items needing a decision are flagged "needs review" so you can decide quickly.</span></p></div>
+            <div class="answer"><p><span class="lang-da">Dagligvarer og supermarkeder markeres typisk som »Mad/privat« og får flag for tjek af privat/erhverv. Restauranter og take-away får et repræsentationsflag. Ukendte poster ligger i Diverse, så du og bogholderen hurtigt kan tage stilling til hver enkelt.</span><span class="lang-en">Groceries and supermarkets are typically labelled "Mad/privat" (Groceries/Personal) and flagged to check business vs. personal use. Restaurants and takeaway get a representation flag. Unknown items stay in Other (Diverse) so you and your bookkeeper can decide each one quickly.</span></p></div>
           </details>
           <details>
             <summary><span class="lang-da">Kan jeg opsige?</span><span class="lang-en">Can I cancel?</span></summary>

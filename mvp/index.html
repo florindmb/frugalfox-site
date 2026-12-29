@@ -14,14 +14,14 @@
     <div class="wrap">
       <p class="eyebrow">FrugalFox DK · MVP demo · privacy-first</p>
       <h1>Turn bank CSV chaos into a clean expense report.</h1>
-      <p class="sub">Upload a Danish bank CSV. Rules + AI-ready categorization sort your expenses locally in your browser. No signup. No data upload in demo mode.</p>
+      <p class="sub">Upload a Danish bank CSV. Fixed local rules categorize known merchants and flag what needs a closer look — right in your browser. No signup. No data upload.</p>
       <div class="actions">
         <button id="load-sample" class="btn primary">Load sample data</button>
         <label class="btn secondary file-label">Upload your CSV <input id="file-input" type="file" accept=".csv,text/csv"></label>
         <button id="reset-demo" class="btn ghost">Reset demo</button>
       </div>
       <p id="status" class="status">Loading sample...</p>
-      <p class="privacy-note">🔒 <strong>Local-only:</strong> this demo processes CSV in your browser. The optional LLM integration is off by default (see README).</p>
+      <p class="privacy-note">🔒 <strong>Local-only &amp; rule-based:</strong> this demo processes CSV in your browser with fixed rules — no AI calls, no data sent anywhere.</p>
     </div>
   </header>
 
@@ -31,7 +31,7 @@
       <ol class="how-steps">
         <li><strong>Load data</strong> — click <em>Load sample data</em> to try a realistic Danish CSV, or upload your own bank export.</li>
         <li><strong>Auto-categorize</strong> — deterministic rules sort known merchants into SKAT-friendly categories. You can override anything.</li>
-        <li><strong>Review flags</strong> — check duplicates, recurring subscriptions, unusual amounts, and items that need a receipt.</li>
+        <li><strong>Review flags</strong> — check possible duplicates, recurring subscriptions, business-vs-personal and representation flags, and expenses of DKK 1,000+ for receipt checks.</li>
         <li><strong>Export report</strong> — download a clean CSV or a printable/HTML report for yourself or your accountant.</li>
       </ol>
     </section>
@@ -39,7 +39,7 @@
     <section class="panel info-panel local-panel" id="data-stays-local">
       <h2>Data stays local</h2>
       <p><strong>Your bank CSV never leaves your browser in this demo.</strong> There is no server, no account, no upload, and no analytics. Parsing, categorization, flags, and exports all run locally on your device.</p>
-      <p class="muted" style="margin-bottom:0;">Optional AI (LLM) integration is <strong>off by default</strong>. If you ever enable it yourself, only the data you choose to send goes to the endpoint you configure. See <code>README.md</code>.</p>
+      <p class="muted" style="margin-bottom:0;">Categorization uses transparent merchant rules: the same merchant gets the same category every time. Anything without a matching rule goes to <strong>Other/Review (Diverse)</strong> with a flag — nothing is guessed by AI. Change any category in the table to save your own local rule.</p>
     </section>
 
     <section class="cards">
@@ -58,8 +58,8 @@
         </table>
       </div>
       <div class="panel">
-        <h2>Ask your expenses (offline demo)</h2>
-        <p class="muted">Ask questions about your loaded transactions. Answers are computed locally using deterministic rules (no LLM, no data sent anywhere).</p>
+        <h2>Ask your expenses (local rules, no AI)</h2>
+        <p class="muted">Answers are computed locally from your loaded transactions using fixed keywords and sums — nothing is sent to an AI.</p>
         <div class="ask-examples" aria-label="Example questions">
           <span class="label">Try examples:</span>
           <button type="button" class="example-btn" data-question="summary">summary</button>
@@ -67,12 +67,12 @@
           <button type="button" class="example-btn" data-question="how much did I spend on software?">how much did I spend on software?</button>
         </div>
         <div class="ask-row">
-          <input id="ask-input" type="text" placeholder="Ask a question about your transactions...">
+          <input id="ask-input" type="text" placeholder="Try 'summary' or 'recurring subscriptions'..." />
           <button id="ask-btn" class="btn primary small">Ask</button>
         </div>
         <div id="ask-answer" class="ask-answer">Load data, then ask a question.</div>
         <div class="llm-note">
-          <strong>AI integration point:</strong> In production, this box can route to an LLM (OpenAI-compatible) with the local transaction summary as context. In demo mode it uses deterministic local answers. See <code>README.md</code> and <code>suggestCategoryWithLLM()</code> in <code>app.js</code>.
+          <strong>What this box understands:</strong> questions about <em>summary / overblik</em>, <em>how much did I spend on …</em>, <em>recurring subscriptions / abonnementer</em>, <em>income / indkomst</em>, and <em>what needs review?</em>. Other phrasings get a short help reply with examples — there is no hidden AI behind it.
         </div>
       </div>
     </section>

@@ -100,7 +100,7 @@ const RULES = [
   { pattern: /meny/i, category: "Groceries/Personal", note: "Grocery/personal (Meny) - review if business" },
   { pattern: /bilka/i, category: "Groceries/Personal", note: "Grocery/personal (Bilka) - review if business" },
   { pattern: /fakta/i, category: "Groceries/Personal", note: "Grocery/personal (Fakta) - review if business" },
-  { pattern: /irma/i, category: "Groceries/Personal", note: "Grocery/personal (Irma) - review if business" },
+  { pattern: /\birma\b/i, category: "Groceries/Personal", note: "Grocery/personal (Irma) - review if business" },
   { pattern: /superbrugsen|brugsen/i, category: "Groceries/Personal", note: "Grocery/personal (SuperBrugsen) - review if business" },
   { pattern: /kvickly/i, category: "Groceries/Personal", note: "Grocery/personal (Kvickly) - review if business" },
   { pattern: /lidl/i, category: "Groceries/Personal", note: "Grocery/personal (Lidl) - review if business" },
@@ -136,7 +136,7 @@ const RULES = [
   { pattern: /marketing|reklame|annoncer/i, category: "Marketing", note: "Marketing" },
 
   // Rent / facilities
-  { pattern: /husleje|rent|kontorhotel|wework/i, category: "Rent/Facilities", note: "Rent/facilities" },
+  { pattern: /husleje|\brent\b|kontorhotel|wework/i, category: "Rent/Facilities", note: "Rent/facilities" },
 
   // Health
   { pattern: /apote|laege|læge|tandlæge|tandlaege|fysioterap/i, category: "Health", note: "Health - usually personal" },
@@ -380,7 +380,7 @@ function categorize(row) {
   }
   // Fallback heuristics
   if (row.amount > 0) return { category: "Income", confidence: 0.7, note: "Positive amount looks like income" };
-  return { category: "Other/Review", confidence: 0.2, note: "No rule matched - review manually or use LLM suggestion" };
+  return { category: "Other/Review", confidence: 0.2, note: "No rule matched - review category manually" };
 }
 
 function analyze(transactions) {
@@ -561,7 +561,7 @@ function askLocal(question, transactions) {
       .map(([k, v]) => `${k}: ${fmt(v)}`).join("; ");
     return `Net ${fmt(s.net)}. Expenses ${fmt(s.totalExpenses)}. Income ${fmt(s.totalIncome)}. Top expense categories: ${top}.`;
   }
-  return "I can answer locally: try 'summary', 'how much did I spend on software?', 'recurring subscriptions', or 'what needs review?'. For smarter answers, connect an LLM in LLM_CONFIG (see README).";
+  return "I can answer locally with fixed rules. Try: 'summary', 'how much did I spend on software?', 'recurring subscriptions', 'income', or 'what needs review?'.";
 }
 
 // ---- LLM integration point (optional) ----
@@ -628,18 +628,34 @@ async function suggestCategoryWithFallback(row, config = LLM_CONFIG) {
   return { ...fallback, source: "rules", fallbackReason: "LLM disabled (default). Using deterministic rules." };
 }
 
+function csvEscapeText(v) {
+  let s = String(v ?? "").replace(/\r\n|\r|\n/g, " ");
+  if (/^\s*[=+\-@]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+function csvEscapeNum(v) {
+  return '"' + String(v ?? "").replace(/"/g, '""').replace(/\r\n|\r|\n/g, " ") + '"';
+}
+
 function toCSV(transactions) {
   const header = ["date", "text", "amount_dkk", "category", "confidence", "flags", "note"];
-  const escape = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r\n|\r|\n/g, " ")}"`;
   const lines = [header.join(",")];
   for (const t of transactions) {
-    lines.push([t.date, t.text, t.amount, t.category, t.confidence, (t.flags || []).join("|"), t.note].map(escape).join(","));
+    lines.push([
+      csvEscapeText(t.date),
+      csvEscapeText(t.text),
+      csvEscapeNum(t.amount),
+      csvEscapeText(t.category),
+      csvEscapeNum(t.confidence),
+      csvEscapeText((t.flags || []).join("|")),
+      csvEscapeText(t.note)
+    ].join(","));
   }
   return lines.join("\n");
 }
 
 function toAccountantCSV(transactions) {
-  const escape = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r\n|\r|\n/g, " ")}"`;
   const lines = [];
   lines.push(["Category", "Date", "Description", "Amount DKK", "Flags", "Note"].join(","));
   const byCat = new Map();
@@ -659,22 +675,22 @@ function toAccountantCSV(transactions) {
     const subtotal = items.reduce((s, t) => s + Number(t.amount || 0), 0);
     grand += subtotal;
     // category header row
-    lines.push([categoryLabel(cat), "", "", "", "", "Category total: " + subtotal.toFixed(2) + " DKK"].map(escape).join(","));
+    lines.push([csvEscapeText(categoryLabel(cat)), csvEscapeText(""), csvEscapeText(""), csvEscapeText(""), csvEscapeText(""), csvEscapeText("Category total: " + subtotal.toFixed(2) + " DKK")].join(","));
     for (const t of items) {
       lines.push([
-        categoryLabel(cat),
-        t.date || "",
-        t.text || "",
-        Number(t.amount || 0).toFixed(2),
-        (t.flags || []).join("|"),
-        t.note || ""
-      ].map(escape).join(","));
+        csvEscapeText(categoryLabel(cat)),
+        csvEscapeText(t.date || ""),
+        csvEscapeText(t.text || ""),
+        csvEscapeNum(Number(t.amount || 0).toFixed(2)),
+        csvEscapeText((t.flags || []).join("|")),
+        csvEscapeText(t.note || "")
+      ].join(","));
     }
     // subtotal row
-    lines.push([categoryLabel(cat), "", "SUBTOTAL", subtotal.toFixed(2), "", ""].map(escape).join(","));
-    lines.push(["", "", "", "", "", ""].map(escape).join(","));
+    lines.push([csvEscapeText(categoryLabel(cat)), csvEscapeText(""), csvEscapeText("SUBTOTAL"), csvEscapeNum(subtotal.toFixed(2)), csvEscapeText(""), csvEscapeText("")].join(","));
+    lines.push(["", "", "", "", "", ""].join(","));
   }
-  lines.push(["TOTAL", "", "", grand.toFixed(2), "", ""].map(escape).join(","));
+  lines.push([csvEscapeText("TOTAL"), csvEscapeText(""), csvEscapeText(""), csvEscapeNum(grand.toFixed(2)), csvEscapeText(""), csvEscapeText("")].join(","));
   return lines.join("\n");
 }
 
@@ -684,7 +700,6 @@ function toExportCSV(transactions, options = {}) {
   const rawThreshold = Number(options.receiptThresholdDkk);
   const threshold = (Number.isFinite(rawThreshold) && rawThreshold >= 0) ? rawThreshold : RECEIPT_THRESHOLD_DKK;
   const s = summarize(transactions);
-  const escape = v => `"${String(v ?? "").replace(/"/g, '""').replace(/\r\n|\r|\n/g, " ")}"`;
   const lines = [];
   lines.push(["section", "category", "date", "text", "amount_dkk", "sum_dkk", "flags", "note"].join(","));
   // Category summary rows (ordered by sum desc)
@@ -692,7 +707,7 @@ function toExportCSV(transactions, options = {}) {
     .sort((a, b) => b[1] - a[1])
     .forEach(([cat, sum]) => {
       const meta = CATEGORY_META[cat] || {};
-      lines.push(["category_total", categoryLabel(cat), "", "", "", sum.toFixed(2), "", (meta.dk || cat)].map(escape).join(","));
+      lines.push([csvEscapeText("category_total"), csvEscapeText(categoryLabel(cat)), csvEscapeText(""), csvEscapeText(""), csvEscapeText(""), csvEscapeNum(sum.toFixed(2)), csvEscapeText(""), csvEscapeText(meta.dk || cat)].join(","));
     });
   // Detail rows ordered by category then date
   const sorted = [...transactions].sort((a, b) => {
@@ -706,19 +721,19 @@ function toExportCSV(transactions, options = {}) {
       if (!flags.includes("missing-receipt-check")) flags.push("missing-receipt-check");
     }
     lines.push([
-      "transaction",
-      categoryLabel(t.category || "Other/Review"),
-      t.date || "",
-      t.text || "",
-      Number(t.amount || 0).toFixed(2),
-      "",
-      flags.join("|"),
-      t.note || ""
-    ].map(escape).join(","));
+      csvEscapeText("transaction"),
+      csvEscapeText(categoryLabel(t.category || "Other/Review")),
+      csvEscapeText(t.date || ""),
+      csvEscapeText(t.text || ""),
+      csvEscapeNum(Number(t.amount || 0).toFixed(2)),
+      csvEscapeText(""),
+      csvEscapeText(flags.join("|")),
+      csvEscapeText(t.note || "")
+    ].join(","));
   }
-  lines.push(["meta", "TOTAL_EXPENSES", "", "", "", Number(s.totalExpenses || 0).toFixed(2), "", ""].map(escape).join(","));
-  lines.push(["meta", "TOTAL_INCOME", "", "", "", Number(s.totalIncome || 0).toFixed(2), "", ""].map(escape).join(","));
-  lines.push(["meta", "NET", "", "", "", Number(s.net || 0).toFixed(2), "", ""].map(escape).join(","));
+  lines.push([csvEscapeText("meta"), csvEscapeText("TOTAL_EXPENSES"), csvEscapeText(""), csvEscapeText(""), csvEscapeText(""), csvEscapeNum(Number(s.totalExpenses || 0).toFixed(2)), csvEscapeText(""), csvEscapeText("")].join(","));
+  lines.push([csvEscapeText("meta"), csvEscapeText("TOTAL_INCOME"), csvEscapeText(""), csvEscapeText(""), csvEscapeText(""), csvEscapeNum(Number(s.totalIncome || 0).toFixed(2)), csvEscapeText(""), csvEscapeText("")].join(","));
+  lines.push([csvEscapeText("meta"), csvEscapeText("NET"), csvEscapeText(""), csvEscapeText(""), csvEscapeText(""), csvEscapeNum(Number(s.net || 0).toFixed(2)), csvEscapeText(""), csvEscapeText("")].join(","));
   return lines.join("\n");
 }
 

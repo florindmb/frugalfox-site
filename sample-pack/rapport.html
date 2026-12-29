@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FrugalFox Concierge — Rapport — 2026-01–2026-02</title>
+<title>FrugalFox Concierge — Rapport — 2026-01</title>
 <style>
   :root { --ink:#173d2d; --muted:#5b6b62; --bg:#faf8f3; --card:#fff; --line:#e2ddd2; --accent:#d95f2b; }
   * { box-sizing: border-box; }
@@ -34,30 +34,30 @@
   <header>
     <h1>FrugalFox Concierge — Rapport</h1>
     <div class="meta">Bogføringsforberedende overblik · Eksempel (fiktive data)</div>
-    <div class="meta">Periode: <strong>2026-01–2026-02</strong> &nbsp;|&nbsp; Dato: 2026-12-29 &nbsp;|&nbsp; Kilde: month-good-lunar.csv (lunar)</div>
+    <div class="meta">Periode: <strong>2026-01</strong> &nbsp;|&nbsp; Dato: 2026-12-29 &nbsp;|&nbsp; Kilde: month-good-lunar.csv (lunar)</div>
   </header>
   <div class="actions"><button type="button" onclick="window.print()">Udskriv / Gem som PDF</button></div>
 
   <h2>Månedsoverblik</h2>
   <div class="cards">
     <div class="card"><div class="k">Indtægter</div><div class="v">27.500,00 kr.</div></div>
-    <div class="card"><div class="k">Udgifter</div><div class="v">22.832,75 kr.</div></div>
-    <div class="card"><div class="k">Netto</div><div class="v">4.667,25 kr.</div></div>
-    <div class="card"><div class="k">Transaktioner</div><div class="v">24</div></div>
+    <div class="card"><div class="k">Udgifter</div><div class="v">15.638,75 kr.</div></div>
+    <div class="card"><div class="k">Netto</div><div class="v">11.861,25 kr.</div></div>
+    <div class="card"><div class="k">Transaktioner</div><div class="v">20</div></div>
   </div>
 
-  <section class="warn"><h2>Datakvalitet — tjek før afsendelse</h2><ul><li>CSV&#39;en indeholder flere måneder (2026-01, 2026-02) og --period var ikke angivet — alle gyldige rækker er medtaget. Brug --period YYYY-MM for én enkelt måned.</li><li>2 række(r) er markeret som mulig dublet (possible-duplicate) — er medtaget i summerne, tjek dem.</li></ul></section>
+  <section class="warn"><h2>Datakvalitet — tjek før afsendelse</h2><ul><li>4 transaktion(er) fra andre måneder er udeladt (perioden er 2026-01).</li><li>2 række(r) er markeret som mulig dublet — de er medtaget i summerne, så tjek dem.</li></ul></section>
 
   <section>
     <h2>Udgifter pr. kategori</h2>
     <table>
       <thead><tr><th>Kategori</th><th class="num">Beløb</th></tr></thead>
-      <tbody><tr><td>Lokale/husleje</td><td class="num">13.000,00 kr.</td></tr>
+      <tbody><tr><td>Lokale/husleje</td><td class="num">6.500,00 kr.</td></tr>
 <tr><td>Kontor</td><td class="num">3.298,00 kr.</td></tr>
-<tr><td>Software</td><td class="num">1.498,00 kr.</td></tr>
 <tr><td>Markedsføring</td><td class="num">1.200,00 kr.</td></tr>
 <tr><td>Transport</td><td class="num">1.008,00 kr.</td></tr>
 <tr><td>Repræsentation</td><td class="num">969,00 kr.</td></tr>
+<tr><td>Software</td><td class="num">804,00 kr.</td></tr>
 <tr><td>Diverse</td><td class="num">750,00 kr.</td></tr>
 <tr><td>Mad/privat</td><td class="num">565,75 kr.</td></tr>
 <tr><td>Forsikring</td><td class="num">345,00 kr.</td></tr>
@@ -69,22 +69,21 @@
     <h2>Kræver gennemgang og flag (7)</h2>
     <table>
       <thead><tr><th>Dato</th><th>Beskrivelse</th><th class="num">Beløb</th><th>Årsag</th></tr></thead>
-      <tbody><tr><td>2026-01-06</td><td>NETTO AARHUS</td><td class="num">-245,50 kr.</td><td>check-business-vs-personal; Grocery/personal (Netto) - review if business</td></tr>
-<tr><td>2026-01-10</td><td>WOLT ORDER 5521</td><td class="num">-289,00 kr.</td><td>check-representation-rule; Food delivery (Wolt) - check representation rules</td></tr>
-<tr><td>2026-01-20</td><td>SHELL STATION</td><td class="num">-430,00 kr.</td><td>possible-duplicate; Fuel/transport (Shell)</td></tr>
-<tr><td>2026-01-20</td><td>SHELL STATION</td><td class="num">-430,00 kr.</td><td>possible-duplicate; Fuel/transport (Shell)</td></tr>
-<tr><td>2026-01-22</td><td>REMA 1000 AARHUS</td><td class="num">-320,25 kr.</td><td>check-business-vs-personal; Grocery/personal (Rema 1000) - review if business</td></tr>
-<tr><td>2026-01-28</td><td>RESTAURANT NORD</td><td class="num">-680,00 kr.</td><td>check-representation-rule; Meals - check SKAT representation rules</td></tr>
-<tr><td>2026-01-30</td><td>UNKNOWN MERCHANT 9911</td><td class="num">-750,00 kr.</td><td>needs-review; No rule matched - review manually or use LLM suggestion</td></tr></tbody>
+      <tbody><tr><td>2026-01-06</td><td>NETTO AARHUS</td><td class="num">-245,50 kr.</td><td>Tjek om udgiften er privat eller erhvervsmæssig</td></tr>
+<tr><td>2026-01-10</td><td>WOLT ORDER 5521</td><td class="num">-289,00 kr.</td><td>Repræsentation — tjek fradragsregler med bogholderen</td></tr>
+<tr><td>2026-01-20</td><td>SHELL STATION</td><td class="num">-430,00 kr.</td><td>Mulig dublet — tjek om posten er med to gange</td></tr>
+<tr><td>2026-01-20</td><td>SHELL STATION</td><td class="num">-430,00 kr.</td><td>Mulig dublet — tjek om posten er med to gange</td></tr>
+<tr><td>2026-01-22</td><td>REMA 1000 AARHUS</td><td class="num">-320,25 kr.</td><td>Tjek om udgiften er privat eller erhvervsmæssig</td></tr>
+<tr><td>2026-01-28</td><td>RESTAURANT NORD</td><td class="num">-680,00 kr.</td><td>Repræsentation — tjek fradragsregler med bogholderen</td></tr>
+<tr><td>2026-01-30</td><td>UNKNOWN MERCHANT 9911</td><td class="num">-750,00 kr.</td><td>Ingen regel matchet — tjek kategorien</td></tr></tbody>
     </table>
   </section>
 
   <section>
-    <h2>Bilag at kontrollere (4)</h2>
+    <h2>Bilag at kontrollere (3)</h2>
     <table>
       <thead><tr><th>Dato</th><th>Beskrivelse</th><th class="num">Beløb</th><th>Kategori</th></tr></thead>
       <tbody><tr><td>2026-01-15</td><td>HUSLEJE KONTO</td><td class="num">6.500,00 kr.</td><td>Lokale/husleje</td></tr>
-<tr><td>2026-02-15</td><td>HUSLEJE KONTO</td><td class="num">6.500,00 kr.</td><td>Lokale/husleje</td></tr>
 <tr><td>2026-01-26</td><td>ELGIGANTEN A/S</td><td class="num">2.499,00 kr.</td><td>Kontor</td></tr>
 <tr><td>2026-01-18</td><td>FACEBOOK ADS</td><td class="num">1.200,00 kr.</td><td>Markedsføring</td></tr></tbody>
     </table>
