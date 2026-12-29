@@ -164,10 +164,37 @@
     .bar { display: flex; align-items: center; gap: 18px; min-height: 64px; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: -0.01em; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: var(--green); color: #f6e8d6;
       display: grid; place-items: center; font-family: var(--serif); font-size: 18px;
-      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18);
+      box-shadow: 0 8px 18px -10px rgba(23, 61, 45, 0.6);
+      overflow: hidden; flex: none;
+    }
+    .brand-mark svg { width: 30px; height: 30px; }
+    .preview-fox {
+      position: absolute; right: -16px; bottom: -16px; width: 64px; height: 64px;
+      background: var(--green); border-radius: 50%; border: 4px solid var(--card);
+      display: grid; place-items: center; box-shadow: 0 10px 24px -10px rgba(23,61,45,0.55);
+      z-index: 2;
+    }
+    .preview-fox svg { width: 44px; height: 44px; }
+    .hero-art {
+      width: 100%; height: auto; display: block; margin: 0 0 14px;
+      border-radius: 14px; border: 1px solid var(--line); background: #f6efe4;
+    }
+    .hero-diy {
+      margin-top: 14px; font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      color: var(--green); padding: 8px 12px; border-radius: 10px; background: rgba(36, 88, 64, 0.08);
+    }
+    .hero-diy:hover { background: rgba(36, 88, 64, 0.14); }
+    @keyframes ffRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-in { animation: ffRise 0.55s ease-out both; }
+    .preview-in { animation: ffRise 0.65s ease-out 0.08s both; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-in, .preview-in { animation: none; }
+      .btn:hover { transform: none; }
     }
     .brand small { display: block; font-weight: 600; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange-dark); line-height: 1.1; }
     .brand strong { font-size: 17px; line-height: 1.15; }
@@ -225,17 +252,15 @@
     h1 em { font-style: italic; color: var(--orange-dark); }
     .lead { font-size: clamp(17px, 2vw, 19px); color: var(--ink-2); max-width: 56ch; margin: 0 0 26px; }
     .hero-note { color: var(--muted); font-size: 13.5px; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-    .hero-note span::before { content: "✓ "; color: var(--green-2); font-weight: 800; }
+    .hero-note > span::before { content: "✓ "; color: var(--green-2); font-weight: 800; }
 
     /* Preview card */
     .preview {
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: 22px; position: relative;
+      box-shadow: 12px 12px 0 0 var(--green), var(--shadow); padding: 22px; position: relative;
     }
-    .preview::before {
-      content: ""; position: absolute; inset: 12px -12px -12px 12px; z-index: -1;
-      border-radius: var(--radius); background: var(--green); opacity: 0.92;
-    }
+    @media (max-width: 520px) { .preview { box-shadow: 7px 7px 0 0 var(--green), var(--shadow); } }
+    .preview::before { content: none; }
     .preview-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .preview-top strong { font-size: 14px; }
     .tag { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: var(--orange-soft); color: var(--orange-dark); }
@@ -362,7 +387,7 @@
   <header class="site">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="FrugalFox Concierge">
-        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 400 400"><path d="M200 356 L92 266 C66 244 56 212 60 176 L68 52 L154 126 C184 114 216 114 246 126 L332 52 L340 176 C344 212 334 244 308 266 Z" fill="#f57c2b"/><path d="M84 88 L132 132 L78 158 Z M316 88 L268 132 L322 158 Z" fill="#173d2d"/><path d="M68 196 L164 218 L200 334 L114 274 C88 254 72 228 68 196 Z M332 196 L236 218 L200 334 L286 274 C312 254 328 228 332 196 Z" fill="#f6e8d6"/><path d="M112 186 L166 202 L158 222 L118 206 Z M288 186 L234 202 L242 222 L282 206 Z" fill="#173d2d"/><path d="M180 254 C188 246 212 246 220 254 L207 274 C202 280 198 280 193 274 Z" fill="#173d2d"/></svg></span>
         <span><small>Concierge</small><strong>FrugalFox</strong></span>
       </a>
       <nav class="nav-links" aria-label="Hovednavigation">
@@ -386,7 +411,7 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-grid">
-        <div>
+        <div class="hero-in">
           <p class="eyebrow">
             <span class="lang-da">Bogføringsforberedelse for danske freelancere</span>
             <span class="lang-en">Pre-bookkeeping for Danish freelancers</span>
@@ -401,7 +426,7 @@
           </p>
           <div class="btn-row">
             <a class="btn btn-primary js-email" data-subject="Gratis pilot — FrugalFox Concierge" href="#contact">
-              <span class="lang-da">Bestil gratis pilot</span><span class="lang-en">Book a free pilot</span>
+              <span class="lang-da">Bestil gratis pilot — 0 kr.</span><span class="lang-en">Get a free pilot — 0 DKK</span>
             </a>
             <a class="btn btn-ghost" href="sample-pack/rapport.html" target="_blank" rel="noopener">
               <span class="lang-da">Se eksempelpakken</span><span class="lang-en">See the sample package</span>
@@ -415,9 +440,38 @@
             <span><span class="lang-da">Ingen binding</span><span class="lang-en">No commitment</span></span>
             <span><span class="lang-da">Svar inden 1 hverdag</span><span class="lang-en">Reply within 1 business day</span></span>
           </p>
+          <a class="hero-diy" href="mvp/index.html">
+            <span class="lang-da">Eller prøv selv gratis CSV-demoen i browseren (data forlader ikke browseren) →</span>
+            <span class="lang-en">Or try the free CSV browser demo yourself (data stays in your browser) →</span>
+          </a>
         </div>
 
-        <aside class="preview" aria-label="Eksempel på pakke">
+        <aside class="preview preview-in" aria-label="Eksempel på pakke">
+          <div class="preview-fox" aria-hidden="true"><svg viewBox="0 0 400 400"><path d="M200 356 L92 266 C66 244 56 212 60 176 L68 52 L154 126 C184 114 216 114 246 126 L332 52 L340 176 C344 212 334 244 308 266 Z" fill="#f57c2b"/><path d="M84 88 L132 132 L78 158 Z M316 88 L268 132 L322 158 Z" fill="#173d2d"/><path d="M68 196 L164 218 L200 334 L114 274 C88 254 72 228 68 196 Z M332 196 L236 218 L200 334 L286 274 C312 254 328 228 332 196 Z" fill="#f6e8d6"/><path d="M112 186 L166 202 L158 222 L118 206 Z M288 186 L234 202 L242 222 L282 206 Z" fill="#173d2d"/><path d="M180 254 C188 246 212 246 220 254 L207 274 C202 280 198 280 193 274 Z" fill="#173d2d"/></svg></div>
+          <svg class="hero-art" viewBox="0 0 440 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <rect width="440" height="190" rx="14" fill="#f6efe4"/>
+            <circle cx="342" cy="96" r="78" fill="#e4efe3"/>
+            <rect x="34" y="34" width="86" height="112" rx="8" transform="rotate(-9 77 90)" fill="#efe6d8" stroke="#d9ccb6"/>
+            <rect x="48" y="30" width="86" height="112" rx="8" transform="rotate(7 91 86)" fill="#fffaf0" stroke="#d9ccb6"/>
+            <path d="M62 56 L112 62 M60 74 L114 80 M58 92 L96 97 M56 110 L104 116" stroke="#c3b7a1" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="120" cy="64" r="7" fill="#d95f2b"/>
+            <circle cx="112" cy="122" r="7" fill="#d95f2b"/>
+            <rect x="24" y="126" width="98" height="40" rx="9" fill="#ffffff" stroke="#c9bca4"/>
+            <rect x="36" y="136" width="20" height="6" rx="3" fill="#245840"/>
+            <rect x="36" y="149" width="32" height="6" rx="3" fill="#c9bca4"/>
+            <text x="76" y="153" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#173d2d">CSV</text>
+            <path d="M148 96 C 176 70, 206 124, 242 94" fill="none" stroke="#245840" stroke-width="6" stroke-linecap="round"/>
+            <path d="M228 82 L246 94 L230 108" fill="none" stroke="#245840" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="264" y="26" width="138" height="136" rx="14" fill="#173d2d"/>
+            <rect x="280" y="44" width="58" height="9" rx="4.5" fill="#9cdab4"/>
+            <rect x="280" y="68" width="104" height="8" rx="4" fill="#fffdf8" opacity="0.88"/>
+            <rect x="280" y="88" width="90" height="8" rx="4" fill="#fffdf8" opacity="0.72"/>
+            <rect x="280" y="108" width="98" height="8" rx="4" fill="#fffdf8" opacity="0.72"/>
+            <circle cx="392" cy="36" r="17" fill="#ea580c"/>
+            <path d="M383 36 L390 43 L401 30" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="274" y="152" width="122" height="26" rx="13" fill="#e5f1e6"/>
+            <rect x="288" y="161" width="56" height="8" rx="4" fill="#245840"/>
+          </svg>
           <div class="preview-top">
             <strong><span class="lang-da">Pakke · jan.–feb. (testdata)</span><span class="lang-en">Package · Jan–Feb (test data)</span></strong>
             <span class="tag"><span class="lang-da">Eksempel</span><span class="lang-en">Sample</span></span>
