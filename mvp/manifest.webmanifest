@@ -1,0 +1,18 @@
+{
+  "name": "FrugalFox DK - Expense Triage Copilot",
+  "short_name": "FrugalFox DK",
+  "description": "Privacy-first expense triage for Danish freelancers. Runs locally in your browser.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ea580c">
+  <title>FrugalFox DK — Expense Triage Copilot (MVP)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><div style="background:#173d2d;color:#ffffff;padding:10px 16px;text-align:center;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif">Gratis demo — dine data bliver i din browser &middot; <a href="../index.html" style="color:#f6e8d6;font-weight:700;text-decoration:underline">Vil du have pakken lavet for dig? Gratis pilot hos FrugalFox Concierge &rarr;</a></div>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">FrugalFox DK · MVP demo · privacy-first</p>
+      <h1>Turn bank CSV chaos into a clean expense report.</h1>
+      <p class="sub">Upload a Danish bank CSV. Rules + AI-ready categorization sort your expenses locally in your browser. No signup. No data upload in demo mode.</p>
+      <div class="actions">
+        <button id="load-sample" class="btn primary">Load sample data</button>
+        <label class="btn secondary file-label">Upload your CSV <input id="file-input" type="file" accept=".csv,text/csv"></label>
+        <button id="reset-demo" class="btn ghost">Reset demo</button>
+      </div>
+      <p id="status" class="status">Loading sample...</p>
+      <p class="privacy-note">🔒 <strong>Local-only:</strong> this demo processes CSV in your browser. The optional LLM integration is off by default (see README).</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel info-panel" id="how-it-works">
+      <h2>How it works</h2>
+      <ol class="how-steps">
+        <li><strong>Load data</strong> — click <em>Load sample data</em> to try a realistic Danish CSV, or upload your own bank export.</li>
+        <li><strong>Auto-categorize</strong> — deterministic rules sort known merchants into SKAT-friendly categories. You can override anything.</li>
+        <li><strong>Review flags</strong> — check duplicates, recurring subscriptions, unusual amounts, and items that need a receipt.</li>
+        <li><strong>Export report</strong> — download a clean CSV or a printable/HTML report for yourself or your accountant.</li>
+      </ol>
+    </section>
+
+    <section class="panel info-panel local-panel" id="data-stays-local">
+      <h2>Data stays local</h2>
+      <p><strong>Your bank CSV never leaves your browser in this demo.</strong> There is no server, no account, no upload, and no analytics. Parsing, categorization, flags, and exports all run locally on your device.</p>
+      <p class="muted" style="margin-bottom:0;">Optional AI (LLM) integration is <strong>off by default</strong>. If you ever enable it yourself, only the data you choose to send goes to the endpoint you configure. See <code>README.md</code>.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card"><div class="label">Total expenses</div><div id="stat-expenses" class="value">-</div></div>
+      <div class="card"><div class="label">Total income</div><div id="stat-income" class="value">-</div></div>
+      <div class="card"><div class="label">Net</div><div id="stat-net" class="value">-</div></div>
+      <div class="card"><div class="label">Needs review</div><div id="stat-review" class="value">-</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Category totals</h2>
+        <table>
+          <thead><tr><th>Category</th><th class="num">Amount</th></tr></thead>
+          <tbody id="category-body"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h2>Ask your expenses (offline demo)</h2>
+        <p class="muted">Ask questions about your loaded transactions. Answers are computed locally using deterministic rules (no LLM, no data sent anywhere).</p>
+        <div class="ask-examples" aria-label="Example questions">
+          <span class="label">Try examples:</span>
+          <button type="button" class="example-btn" data-question="summary">summary</button>
+          <button type="button" class="example-btn" data-question="recurring subscriptions">recurring subscriptions</button>
+          <button type="button" class="example-btn" data-question="how much did I spend on software?">how much did I spend on software?</button>
+        </div>
+        <div class="ask-row">
+          <input id="ask-input" type="text" placeholder="Ask a question about your transactions...">
+          <button id="ask-btn" class="btn primary small">Ask</button>
+        </div>
+        <div id="ask-answer" class="ask-answer">Load data, then ask a question.</div>
+        <div class="llm-note">
+          <strong>AI integration point:</strong> In production, this box can route to an LLM (OpenAI-compatible) with the local transaction summary as context. In demo mode it uses deterministic local answers. See <code>README.md</code> and <code>suggestCategoryWithLLM()</code> in <code>app.js</code>.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Transactions</h2>
+        <div class="actions">
+          <button id="export-csv" class="btn secondary small">Export report CSV</button>
+          <button id="export-accountant-csv" class="btn secondary small">Export accountant CSV</button>
+          <button id="export-html" class="btn secondary small">Download HTML report</button>
+          <button id="print-report" class="btn ghost small">Print / Save PDF</button>
+          <button id="export-pro-report" class="btn primary small">Export pro report</button>
+          <a id="waitlist-cta" class="btn ghost small" href="mailto:frugalfoxconcierge@gmail.com?subject=FrugalFox%20DK%20waitlist&body=Hi%2C%20please%20add%20me%20to%20the%20FrugalFox%20DK%20waitlist.%20(Placeholder%20-%20no%20account%20created)">Join waitlist (email)</a>
+        </div>
+      </div>
+      <p class="muted">Review categories and flags. You can override any category — overrides are applied instantly (in a real product they would train your rules).</p>
+      <div class="table-wrap">
+        <table class="tx-table">
+          <thead><tr><th>Date</th><th>Text</th><th class="num">Amount</th><th>Category</th><th>Flags</th><th>Note</th></tr></thead>
+          <tbody id="tx-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="rules-editor-panel">
+      <div class="panel-head">
+        <h2>Rules editor (saved locally)</h2>
+        <div class="actions">
+          <button id="clear-rules-btn" class="btn ghost small" type="button">Clear all rules</button>
+        </div>
+      </div>
+      <p class="muted">When you change a category in the Transactions table, FrugalFox saves a local rule (in your browser) for that merchant. Next time you load/process data, the rule is applied automatically.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Merchant sample</th><th>Category</th><th>Action</th></tr></thead>
+          <tbody id="user-rules-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Missing receipts checklist (over 1.000 DKK)</h2>
+      <p class="muted">Transactions with absolute amount &gt;= 1.000 DKK. Keep receipt/invoice for these.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Text</th><th class="num">Amount</th><th>Category</th><th>Receipt?</th></tr></thead>
+          <tbody id="missing-receipts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Report summary (copy/print)</h2>
+      <pre id="report-text" class="report"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>SKAT-friendly kategorier (forslag)</h2>
+      <p class="muted">Kategorierne hjælper freelancere med overblik. Du kan altid rette dem manuelt.</p>
+      <table>
+        <thead><tr><th>Kategori (DK)</th><th>Beskrivelse</th></tr></thead>
+        <tbody>
+          <tr><td>Kontor</td><td>Kontorartikler, udstyr, print, mindre inventar.</td></tr>
+          <tr><td>Software</td><td>Software, SaaS, cloud, domæner, digitale værktøjer.</td></tr>
+          <tr><td>Transport</td><td>Transport, kørsel, offentlig transport, parkering, brændstof.</td></tr>
+          <tr><td>Telefon/internet</td><td>Mobil, bredbånd, internet og telefonabonnementer.</td></tr>
+          <tr><td>Markedsføring</td><td>Annoncer, marketing, hjemmeside/promovering.</td></tr>
+          <tr><td>Repræsentation</td><td>Måltider, restauranter, café, forplejning/repræsentation.</td></tr>
+          <tr><td>Forsikring</td><td>Erhvervs- og andre forsikringer.</td></tr>
+          <tr><td>Diverse</td><td>Ukendt eller blandet; kræver manuel gennemgang.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel disclaimer">
+      <h2>Disclaimer</h2>
+      <p><strong>Organizer, not tax advice — categories are suggestions.</strong> (Organizator, nu consultanță fiscală — categoriile sunt sugestii.) FrugalFox DK is a privacy-first organizing assistant. Always verify deductions and SKAT treatment with official rules or your accountant. Demo uses sample data; no bank connection.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>FrugalFox DK MVP · Built for the AI Factory experiment · Local-first · No paid APIs required</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () { /* local/offline only */ });
+      });
+    }
+  </script>
+</body>
+</html>
